@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: job_tracker_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: job_tracker
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: job_tracker_redis
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: ./job-tracker-api
+    container_name: job_tracker_api
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/job_tracker
+      JWT_SECRET: change_this_secret_in_production
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      PORT: 3001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  web:
+    build:
+      context: ./job-tracker-web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3001
+    container_name: job_tracker_web
+    ports:
+      - "3002:3000"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:

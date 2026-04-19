@@ -1,0 +1,69 @@
+@baseUrl = http://localhost:3001
+@token = COLE_SEU_TOKEN_AQUI
+
+### Registrar usuário
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "teste@email.com",
+  "password": "123456"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "teste@email.com",
+  "password": "123456"
+}
+
+### Criar vaga
+POST {{baseUrl}}/jobs
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Desenvolvedor Backend",
+  "description": "Buscamos desenvolvedor com experiência em Node.js, NestJS, PostgreSQL, Redis e Docker. Conhecimento em arquitetura de microsserviços e BullMQ é um diferencial. Nível pleno ou sênior."
+}
+
+### Listar vagas
+GET {{baseUrl}}/jobs
+Authorization: Bearer {{token}}
+
+### Buscar vaga por ID
+GET {{baseUrl}}/jobs/COLE_ID_DA_VAGA_AQUI
+Authorization: Bearer {{token}}
+
+### Criar currículo
+POST {{baseUrl}}/resumes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "content": "Desenvolvedor com 3 anos de experiência em Node.js, NestJS, PostgreSQL, Redis, Docker e TypeScript. Experiência com APIs REST e arquitetura de microsserviços."
+}
+
+### Listar currículos
+GET {{baseUrl}}/resumes
+Authorization: Bearer {{token}}
+
+### Criar candidatura
+POST {{baseUrl}}/applications
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "jobId": "COLE_ID_DA_VAGA_AQUI",
+  "notes": "Empresa interessante, salário compatível"
+}
+
+### Listar candidaturas
+GET {{baseUrl}}/applications
+Authorization: Bearer {{token}}
+
+### Buscar candidatura por ID (com matchScore)
+GET {{baseUrl}}/applications/COLE_ID_DA_APPLICATION_AQUI
+Authorization: Bearer {{token}}

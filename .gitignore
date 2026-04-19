@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+job-tracker-api/node_modules/
+job-tracker-web/node_modules/
+
+# Build output
+dist/
+job-tracker-api/dist/
+job-tracker-web/.next/
+
+# Environment variables
+.env
+.env.local
+.env*.local
+job-tracker-api/.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TypeScript build info
+*.tsbuildinfo
